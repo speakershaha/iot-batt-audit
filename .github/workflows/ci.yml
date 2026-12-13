@@ -1,0 +1,31 @@
+name: tests
+"on": [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13", "3.14"]
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[test]"
+      - run: python -m pytest -q
+      - run: iot-batt-audit demo --format html -o demo.html
+      - run: iot-batt-audit audit-pair examples/pair.json
+      - run: python docs/chart.py --check
+      - run: iot-batt-audit audit-batch examples/batch.csv -f json -o batch.json
+      - run: python docs/literature.py --check
+  offline-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node tests/demo.cjs

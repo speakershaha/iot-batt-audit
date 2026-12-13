@@ -1,0 +1,79 @@
+{
+  "name": "Soil moisture / 15 min",
+  "boundary": "mcu_rf",
+  "temperature_c": 20,
+  "battery": {
+    "capacity_mah": 2400,
+    "usable_fraction": 0.92,
+    "nominal_v": 3.6,
+    "full_v": 3.65,
+    "empty_v": 2.6,
+    "cutoff_v": 2.7,
+    "resistance_ohm": 1.2,
+    "self_discharge_per_year": 0.018
+  },
+  "load": {
+    "period_s": 900,
+    "sleep_ma": 0.01,
+    "sense_ms": 200,
+    "sense_ma": 12,
+    "tx_ms": 240,
+    "tx_ma": 48,
+    "rx_ms": 160,
+    "rx_ma": 11
+  },
+  "radio": {
+    "confirmed_fraction": 0.2,
+    "retry_probability": 0.15,
+    "max_retries": 2,
+    "ack_ms": 35,
+    "adr_airtime_factor": 1.15
+  },
+  "other_ma": 0.012,
+  "converter": {
+    "kind": "dcdc",
+    "output_v": 3.3,
+    "iq_ua": 9,
+    "light_efficiency": 0.55,
+    "curve": [
+      [
+        0.1,
+        0.79
+      ],
+      [
+        1,
+        0.88
+      ],
+      [
+        50,
+        0.93
+      ]
+    ]
+  },
+  "ranges": {
+    "converter.light_efficiency": [
+      0.75,
+      0.3
+    ],
+    "other_ma": [
+      0.007,
+      0.022
+    ],
+    "converter.iq_ua": [
+      5,
+      16
+    ],
+    "battery.self_discharge_per_year": [
+      0.01,
+      0.04
+    ],
+    "radio.retry_probability": [
+      0.05,
+      0.55
+    ],
+    "radio.adr_airtime_factor": [
+      1,
+      1.5
+    ]
+  }
+}

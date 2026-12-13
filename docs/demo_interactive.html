@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>IoT Battery Audit · 土壤传感器续航实验台</title>
+<style>
+:root{--ink:#102e37;--quiet:#496469;--paper:#f3f5f1;--line:#d6e1dd;--green:#007467;--rust:#b64219}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:0 4% 40px}
+header,.top,.row,.spread,.legend,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #bdcdca}
+.brand{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:-.03em}
+.cell{width:30px;height:17px;border:2px solid var(--green);border-radius:4px;position:relative;padding:2px}
+.cell:before,.cell:after{content:"";display:block;background:var(--green)}
+.cell:before{width:78%;height:100%}.cell:after{width:3px;height:7px;position:absolute;right:-6px;top:3px}
+.eyebrow,small,.tag{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.07em}
+.eyebrow{color:var(--green)}small,.tag,p,footer{color:var(--quiet)}
+.top{padding:26px 0 20px}h1,h2,p{margin:0}h1{font-size:clamp(25px,3.1vw,39px);letter-spacing:-.04em;line-height:1.3;margin:5px 0}
+h2{font-size:19px;letter-spacing:-.015em}p,footer{font-size:14px}
+button{background:transparent;border:1px solid #9ab4ae;border-radius:7px;color:var(--ink);font:inherit;font-size:14px;padding:8px 14px;cursor:pointer}
+button:hover{background:#e1f1ea}
+:focus-visible{outline:3px solid #d87630;outline-offset:4px}
+.metrics,.work,.checks{display:grid;gap:16px}
+.metrics{grid-template-columns:1.3fr 1fr 1fr;background:#10383b;border-radius:15px;color:white;padding:22px 0;margin-bottom:16px}
+.metrics>div{padding:0 clamp(16px,2.6vw,32px);border-left:1px solid #40605f}
+.metrics>div:first-child{border:none}
+.metrics span{font-size:14px;color:#d9e8e6}
+.metrics strong{display:block;font-size:clamp(28px,3.3vw,42px);line-height:1.25;font-weight:600;letter-spacing:-.04em}
+.metrics strong i{font:400 17px system-ui;margin-left:6px}
+.metrics output{color:#89eed2}
+.metrics p{color:#c0d6d3;font-size:13px}
+.work{grid-template-columns:minmax(260px, .86fr) minmax(0,1.65fr)}
+section,details{border:1px solid var(--line);border-radius:14px;background:white;padding:22px}
+.control{display:block;margin-top:14px;font-size:14px}
+.control output{color:var(--green);font-weight:650}
+input{accent-color:var(--green);cursor:pointer}
+input[type=range]{display:block;width:100%;height:18px;margin:4px 0 0}
+.chart{display:flex;flex-direction:column}
+.legend{font-size:13px;margin:20px 0 4px}.minus{color:var(--rust)}.plus{color:var(--green)}
+.axis,.bar{display:grid;align-items:center;grid-template-columns:6.2em 4.6em 1fr 4.6em;column-gap:.45em;text-align:right}
+.axis{font-size:14px;color:var(--quiet);margin:8px 0}
+.axis span:first-child,.bar span:first-child{text-align:left}
+.axis span:nth-child(3){text-align:center}
+.bar{font-size:14px;min-height:45px;border-top:1px solid #edf1ef}
+.track{display:flex;align-items:center;height:100%;background:linear-gradient(90deg,transparent calc(50% - .5px),#8aa5a4 calc(50% - .5px),#8aa5a4 calc(50% + .5px),transparent calc(50% + .5px))}
+.track i{height:17px;display:block}
+.track div:first-child i{margin-left:auto;background:var(--rust);border-radius:3px 0 0 3px}
+.track div:last-child i{margin-right:auto;background:var(--green);border-radius:0 3px 3px 0}
+.track div{width:50%}
+.insight{margin-top:auto;padding:12px 14px;background:#ebf6f2;color:#11574f;border-radius:8px;font-size:14px}
+.checkup,details,footer{margin-top:16px}
+.checks{grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.checks label{padding:12px;border:1px solid var(--line);display:flex;align-items:flex-start;gap:8px;cursor:pointer;border-radius:8px;font-size:14px}
+.checks label:has(:checked){border-color:#75b6a7;background:#f1faf7}
+.checks input{width:17px;height:17px;flex-shrink:0;margin:3px 0 0}
+.checks b{display:block}.checks span{color:var(--quiet);font-size:13px}.checks b{font-size:14px;color:var(--ink)}
+#score{color:var(--green);font-weight:bold}
+#review{flex:1;min-width:190px}
+progress{width:125px;height:9px;accent-color:var(--green)}
+summary{cursor:pointer;font-weight:600}details p{margin-top:10px}code{overflow-wrap:anywhere}
+footer{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:850px){.work{grid-template-columns:1fr}#sliders{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.checks{grid-template-columns:1fr 1fr}.metrics{gap:0}.insight{margin-top:12px}}
+@media(max-width:580px){main{padding:0 12px 22px}.brand{font-size:16px}header{padding:14px 0}.top{padding:18px 0}section,details{padding:16px}.metrics{grid-template-columns:1fr 1fr;padding:16px 0;row-gap:14px}.metrics>div:first-child{grid-column:span 2}.metrics>div:nth-child(2){border:none}.metrics strong{font-size:26px}.metrics output{font-size:34px}.metrics p{font-size:12px}.checks,#sliders{grid-template-columns:1fr}.bar,.axis{font-size:12px;column-gap:4px;grid-template-columns:4.6em 4.4em 1fr 4.4em}.legend{font-size:12px}.tag{font-size:10px}.bar{min-height:39px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="cell" aria-hidden="true"></span><b>iot-batt-audit</b></div><span class="tag">v0.2.0 · OFFLINE</span></header>
+<div class="top"><div><span class="eyebrow">01 / SOIL SENSOR</span>
+<h1>土壤传感器能用多少天？</h1>
+<p>用 Chavanne 与 Frangi 的公开公式复算。拖动滑块，查看哪一项最影响续航。</p></div>
+<button id="reset" type="button">恢复论文参数</button></div>
+<noscript>请启用本地 JavaScript 以操作滑块和检查表。</noscript>
+<div class="metrics">
+<div><span id="scenario">式 2 复算</span><strong><output id="lifetime" aria-live="polite">455.30</output><i>天</i></strong><p>平均功耗 <output id="power">1.0067</output> mW</p></div>
+<div><span>论文理论值</span><strong>450<i>天</i></strong><p>式 3 系数复算 458.79 天</p></div>
+<div><span>论文现场运行</span><strong>220<i>天</i></strong><p>服务终点待核，不算验证误差</p></div>
+</div>
+<div class="work">
+<section><div class="row"><h2>模型输入</h2><small>EQ. 2</small></div>
+<div id="sliders"></div></section>
+<section class="chart"><div class="row"><h2>Tornado 灵敏度</h2><small>±20% / 单因素</small></div>
+<div class="legend"><span class="minus">◀ 寿命缩短</span><span>相对当前估计的变化量</span><span class="plus">寿命延长 ▶</span></div>
+<div class="axis"><span>输入</span><span>减少 / 天</span><span>0</span><span>增加 / 天</span></div>
+<div id="bars" role="list" aria-label="按寿命变化跨度排序"></div>
+<p class="insight" id="insight"></p></section>
+</div>
+<section class="checkup">
+<div class="row"><h2>配对证据自查</h2><div class="row"><output id="score" aria-live="polite">0 / 9</output><progress id="progress" max="9" value="0" aria-label="自查进度"></progress></div></div>
+<p>拿自己的预测和现场记录逐项核对。有证据且口径一致才勾选。勾选不会改动上方论文记录。</p>
+<div class="checks" id="checks"></div>
+<div class="row"><p id="review" aria-live="polite"></p><button type="button" id="clear">清空自查</button></div>
+</section>
+<details><summary>计算过程与文献出处</summary>
+<p>单次能耗 E = 2 + 测量能耗 + 170 × 发射秒数 + 8，单位 mJ。平均功耗 P = 休眠功耗 + 自放电等效功耗 + 每小时采样数 × E / 3600，单位 mW。寿命天数 = 电池能量 Wh / (0.024 × P)。按作者稿式 2 代入行保留 2 mJ 处理器项。式 3 的合并系数另有取整。</p>
+<p>每次只把一项输入调到当前值的 80% 和 120%，其余不变。条长共用一个刻度，左右分别表示寿命减少和增加。扰动范围用于演示，无法推断统计置信度，也不能把各项影响相加。</p>
+<p>Chavanne &amp; Frangi · Smart networks of autonomous in-situ soil sensors · DOI <code>10.1080/19648189.2022.2135026</code> · 式 1–3、表 4、图 10–11。论文原报理论值与现场运行相差 230 天。需核对电池批次、发包与重发记录和更换原因。页面只复算公开参数，未开展硬件试验。</p>
+</details>
+<footer><span>IoT BATTERY AUDIT · 0.2.0</span><span>本地计算 · 不保存输入 · 无网络请求</span></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const inputs = [
+  ["energy_wh","电池能量","Wh",11,2,25,0.1],
+  ["points_h","每小时采样","次",6,1,30,1],
+  ["measure_mj","测量能耗","mJ",430,50,900,10],
+  ["self_mw","自放电","mW",0.125,0,0.8,0.005],
+  ["tx_s","发射时长","s",0.4,0.05,2.5,0.05],
+  ["sleep_mw","休眠功耗","mW",0.035,0,0.2,0.001]
+];
+const checks = [
+  ["测流边界","同版硬件，两侧都在整机电池端测流"],
+  ["电池与初态","型号、起始状态、温度及补电一致"],
+  ["负载与无线","核对实际采样、发包、速率与重传"],
+  ["电气数据","记录电压、电流、采样率和时间窗口"],
+  ["起止与寿终","起点、功能、截止电压一致且确认失效"],
+  ["服务日志","运行编号、成功规则及日志覆盖完整"],
+  ["重复与复用","记录设备、电池、运行与事务数及复用顺序"],
+  ["可复算性","输入、公式、输出均能回溯"],
+  ["独立性","确认取参与测试记录独立且可追溯"]
+];
+function power(p) {
+  return p.sleep_mw + p.self_mw + p.points_h * (2 + p.measure_mj + 170*p.tx_s + 8) / 3600;
+}
+function days(p) { return p.energy_wh / (0.024 * power(p)); }
+function rank(p) {
+  const base = days(p);
+  return inputs.map(([key, label]) => {
+    const ends = [0.8, 1.2].map(factor => days({...p, [key]: p[key]*factor}));
+    return {label, loss:base-Math.min(...ends), gain:Math.max(...ends)-base,
+            span:Math.max(...ends)-Math.min(...ends)};
+  }).sort((a,b) => b.span-a.span);
+}
+function update() {
+  const p = {};
+  for (const [key, ,unit] of inputs) {
+    p[key] = Number($(key).value);
+    $(key+"-value").textContent = p[key]+" "+unit;
+  }
+  $("scenario").textContent = inputs.every(([k,,,v]) => p[k] === v) ? "式 2 复算" : "自定义情景 · 式 2";
+  $("lifetime").textContent = days(p).toFixed(2);
+  $("power").textContent = power(p).toFixed(4);
+  const results = rank(p);
+  const scale = 100 / Math.max(...results.map(r => Math.max(r.loss,r.gain)));
+  $("bars").innerHTML = results.map(r =>
+    '<div class="bar" role="listitem"><span>'+r.label+'</span><span class="minus">−'+r.loss.toFixed(2)+
+    '</span><div class="track" aria-hidden="true"><div><i style="width:'+r.loss*scale+
+    '%"></i></div><div><i style="width:'+r.gain*scale+
+    '%"></i></div></div><span class="plus">+'+r.gain.toFixed(2)+'</span></div>'
+  ).join("");
+  $("insight").textContent = "当前影响最大的是"+results[0].label+"，两端相差 "+
+    results[0].span.toFixed(2)+" 天。±20% 是演示假设，各项影响不可相加。";
+}
+function review() {
+  const missing = checks.map((_,i) => "C"+(i+1)).filter(id => !$(id).checked);
+  $("progress").value = checks.length-missing.length;
+  $("score").textContent = (checks.length-missing.length)+" / 9";
+  $("review").textContent = missing.length ? "待核对 "+missing.join("、")+"。暂缓计算点误差。" :
+    "自查完成。请用 audit-batch 核实字段与冲突，并人工复核原始证据。";
+}
+$("sliders").innerHTML = inputs.map(([key,label,unit,value,min,max,step]) =>
+  '<label class="control" for="'+key+'"><span class="spread"><span>'+label+
+  '</span><output id="'+key+'-value" for="'+key+'"></output></span><input type="range" id="'+key+
+  '" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>'
+).join("");
+$("checks").innerHTML = checks.map(([title,note],i) =>
+  '<label><input type="checkbox" id="C'+(i+1)+'"><span><b>C'+(i+1)+' · '+title+'</b>'+note+'</span></label>'
+).join("");
+$("sliders").addEventListener("input",update);
+$("checks").addEventListener("change",review);
+$("reset").addEventListener("click",() => {
+  inputs.forEach(([key,,,value]) => $(key).value = value);
+  update();
+});
+$("clear").addEventListener("click",() => {
+  checks.forEach((_,i) => $("C"+(i+1)).checked = false);
+  review();
+});
+update();
+review();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "name": "Asset tracker / 30 s",
+  "boundary": "battery_input",
+  "temperature_c": 25,
+  "battery": {
+    "capacity_mah": 3600,
+    "usable_fraction": 0.92,
+    "nominal_v": 3.6,
+    "full_v": 3.65,
+    "empty_v": 2.6,
+    "cutoff_v": 2.65,
+    "resistance_ohm": 0.4,
+    "self_discharge_per_year": 0.018
+  },
+  "load": {
+    "period_s": 30,
+    "sleep_ma": 0.04,
+    "sense_ms": 600,
+    "sense_ma": 22,
+    "tx_ms": 420,
+    "tx_ma": 108,
+    "rx_ms": 220,
+    "rx_ma": 15
+  },
+  "radio": {
+    "confirmed_fraction": 1,
+    "retry_probability": 0.28,
+    "max_retries": 3,
+    "ack_ms": 35,
+    "adr_airtime_factor": 1
+  },
+  "ranges": {
+    "radio.retry_probability": [
+      0.03,
+      0.78
+    ],
+    "radio.adr_airtime_factor": [
+      0.85,
+      1.3
+    ],
+    "load.sense_ms": [
+      350,
+      950
+    ],
+    "battery.self_discharge_per_year": [
+      0.01,
+      0.04
+    ]
+  }
+}

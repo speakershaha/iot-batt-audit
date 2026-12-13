@@ -1,0 +1,17 @@
+{
+  "purpose": "Cross-paper contrast of measurement points only. These are different systems.",
+  "branch": {
+    "title": "Energy Performance of LR-FHSS: Analysis and Evaluation",
+    "doi": "10.3390/s24175770",
+    "source": "Sanchez-Vital et al., Sects. 4.1-4.2, Fig. 5 and Table 4. Separate supplies. Only radio current enters the model.",
+    "radio_v": 3.3,
+    "board_usb_v": 5,
+    "tx_dbm": 14
+  },
+  "battery": {
+    "title": "Smart Control and Energy Efficiency in Irrigation Systems Using LoRaWAN",
+    "doi": "10.3390/s21217041",
+    "source": "Sánchez-Sutil & Cano-Ortega, Sect. 4.5, Fig. 22(a-b). Full discharge without solar panel. Do not assign the curve to a specific board revision.",
+    "discharge_h": 166.5
+  }
+}

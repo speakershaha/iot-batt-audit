@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use iot-batt-audit in your research, please cite this software."
+type: software
+title: "iot-batt-audit"
+authors:
+  - name: "iot-batt-audit contributors"
+version: "0.2.0"
+abstract: "Audit battery lifetime estimates and field comparisons for IoT and LoRaWAN nodes."
+license: MIT
+keywords:
+  - iot
+  - lorawan
+  - battery-life
+  - low-power
+  - sensitivity-analysis

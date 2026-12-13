@@ -1,0 +1,23 @@
+{
+  "title": "Smart networks of autonomous in-situ soil sensors",
+  "doi": "10.1080/19648189.2022.2135026",
+  "source": "Chavanne & Frangi, author manuscript pp. 12-13, Eqs. 1-3 and substitution after Eq. 2. Alkaline pack discussion near Figs. 10-11. See Table 4 for differing field settings.",
+  "manuscript": "https://www.researchgate.net/publication/364423441_Smart_networks_of_autonomous_in-situ_soil_sensors",
+  "eq2": {
+    "energy_wh": 11,
+    "points_h": 6,
+    "sleep_mw": 0.035,
+    "self_mw": 0.125,
+    "run_mj": 2,
+    "measure_mj": 430,
+    "tx_mw": 170,
+    "tx_s": 0.4,
+    "rx_mj": 8
+  },
+  "eq3_at_six_points_h": {
+    "fixed_mw": [0.015, 0.71],
+    "tx_mw_per_s": 0.285
+  },
+  "reported_ideal_days": 450,
+  "reported_operation_days": 220
+}

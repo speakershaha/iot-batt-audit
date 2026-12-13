@@ -1,0 +1,12 @@
+{
+  "title": "LoRa-Based Wireless Sensors Network for Rockfall and Landslide Monitoring: A Case Study in Pantelleria Island with Portable LoRaWAN Access",
+  "doi": "10.3390/jlpea12030047",
+  "source": "Ragnoli et al., Sect. 3.1, Fig. 8 and discussion around Eqs. 1 and 2. The successful hourly cycle and the sentence before Eq. 2 give different sleep times. Darkness budget only.",
+  "cycle_s": 3600,
+  "active_s": 15,
+  "active_ma": 35.7,
+  "sleep_ua": 16,
+  "sleep_text_s": 3585,
+  "sleep_before_eq2_s": 45,
+  "reported_mah_day": 3.56
+}

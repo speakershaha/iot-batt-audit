@@ -1,0 +1,57 @@
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" role="img">
+  <title id="title">Battery lifetime in days (log scale)</title>
+  <desc id="desc">Synthetic model scenarios. Exact estimates rounded to one decimal day on the right.</desc>
+  <rect width="980" height="400" fill="#ffffff" />
+  <text x="22" y="40" fill="#17304a" font-family="Arial, sans-serif" font-size="27" text-anchor="start" font-weight="700">Battery lifetime</text>
+  <text x="247" y="40" fill="#46627a" font-family="Arial, sans-serif" font-size="18" text-anchor="start" font-weight="400">Days  /  logarithmic scale</text>
+  <circle cx="706" cy="34" r="7" fill="white" stroke="#225ca3" stroke-width="3" />
+  <text x="706" y="72" fill="#225ca3" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="700">Ideal</text>
+  <rect x="805" y="27" width="14" height="14" fill="#00705a" />
+  <text x="812" y="72" fill="#00705a" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="700">Adjusted</text>
+  <path d="M918 25l9 9 -9 9 -9 -9Z" fill="#b84618" />
+  <text x="918" y="72" fill="#b84618" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="700">Adverse</text>
+  <line x1="178.15" x2="178.15" y1="86" y2="334" stroke="#d4dfe8" stroke-width="1" />
+  <text x="178.15" y="72" fill="#46627a" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="400">10</text>
+  <line x1="257.68" x2="257.68" y1="86" y2="334" stroke="#d4dfe8" stroke-width="1" />
+  <text x="257.68" y="72" fill="#46627a" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="400">30</text>
+  <line x1="344.83" x2="344.83" y1="86" y2="334" stroke="#d4dfe8" stroke-width="1" />
+  <text x="344.83" y="72" fill="#46627a" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="400">100</text>
+  <line x1="424.35" x2="424.35" y1="86" y2="334" stroke="#d4dfe8" stroke-width="1" />
+  <text x="424.35" y="72" fill="#46627a" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="400">300</text>
+  <line x1="511.5" x2="511.5" y1="86" y2="334" stroke="#d4dfe8" stroke-width="1" />
+  <text x="511.5" y="72" fill="#46627a" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="400">1000</text>
+  <line x1="591.02" x2="591.02" y1="86" y2="334" stroke="#d4dfe8" stroke-width="1" />
+  <text x="591.02" y="72" fill="#46627a" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="400">3000</text>
+  <line x1="20" y1="85" x2="960" y2="85" stroke="#d4dfe8" />
+  <text x="22" y="124" fill="#17304a" font-family="Arial, sans-serif" font-size="18" text-anchor="start" font-weight="700">Soil probe</text>
+  <text x="22" y="146" fill="#46627a" font-family="Arial, sans-serif" font-size="16" text-anchor="start" font-weight="400">15 min</text>
+  <line x1="484.64" x2="605.17" y1="126" y2="126" stroke="#93a6b5" stroke-width="3" />
+  <circle cx="605.17" cy="126" r="7" fill="white" stroke="#225ca3" stroke-width="3" />
+  <text x="706" y="133" fill="#225ca3" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700">3,647.6</text>
+  <rect x="517.92" y="119" width="14" height="14" fill="#00705a" />
+  <text x="812" y="133" fill="#00705a" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700">1,203.8</text>
+  <path d="M484.64 117l9 9 -9 9 -9 -9Z" fill="#b84618" />
+  <text x="918" y="133" fill="#b84618" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700">690.0</text>
+  <line x1="20" y1="168" x2="960" y2="168" stroke="#d4dfe8" />
+  <text x="22" y="207" fill="#17304a" font-family="Arial, sans-serif" font-size="18" text-anchor="start" font-weight="700">Tracker</text>
+  <text x="22" y="229" fill="#46627a" font-family="Arial, sans-serif" font-size="16" text-anchor="start" font-weight="400">30 s</text>
+  <line x1="223.79" x2="320.46" y1="209" y2="209" stroke="#93a6b5" stroke-width="3" />
+  <circle cx="320.46" cy="209" r="7" fill="white" stroke="#225ca3" stroke-width="3" />
+  <text x="706" y="216" fill="#225ca3" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700">71.4</text>
+  <rect x="281.5" y="202" width="14" height="14" fill="#00705a" />
+  <text x="812" y="216" fill="#00705a" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700">45.9</text>
+  <path d="M223.79 200l9 9 -9 9 -9 -9Z" fill="#b84618" />
+  <text x="918" y="216" fill="#b84618" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700">18.8</text>
+  <line x1="20" y1="251" x2="960" y2="251" stroke="#d4dfe8" />
+  <text x="22" y="290" fill="#17304a" font-family="Arial, sans-serif" font-size="18" text-anchor="start" font-weight="700">Cold node</text>
+  <text x="22" y="312" fill="#46627a" font-family="Arial, sans-serif" font-size="16" text-anchor="start" font-weight="400">-20 °C</text>
+  <line x1="184.13" x2="581.22" y1="292" y2="292" stroke="#93a6b5" stroke-width="3" />
+  <circle cx="581.22" cy="292" r="7" fill="white" stroke="#225ca3" stroke-width="3" />
+  <text x="706" y="299" fill="#225ca3" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700">2,619.8</text>
+  <rect x="415.73" y="285" width="14" height="14" fill="#00705a" />
+  <text x="812" y="299" fill="#00705a" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700">293.4</text>
+  <path d="M184.13 283l9 9 -9 9 -9 -9Z" fill="#b84618" />
+  <text x="918" y="299" fill="#b84618" font-family="Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="700">10.9</text>
+  <line x1="20" y1="334" x2="960" y2="334" stroke="#d4dfe8" />
+  <text x="22" y="372" fill="#46627a" font-family="Arial, sans-serif" font-size="17" text-anchor="start" font-weight="400">Synthetic inputs   /   Model outputs only   /   Each adverse case combines its stress settings.</text>
+</svg>

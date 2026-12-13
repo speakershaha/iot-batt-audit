@@ -1,0 +1,14 @@
+name: Synthetic field check / still operating
+prediction:
+  years: 10
+  hardware: board-A
+  boundary: mcu_rf
+  supply_path: MCU and radio only
+  independent_test: false
+observation:
+  years: 1.5
+  hardware: board-B
+  boundary: battery_input
+  supply_path: battery to whole node
+  status: right_censored
+  end_event: still transmitting at observation close
